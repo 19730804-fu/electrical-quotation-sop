@@ -90,7 +90,8 @@ license: MIT（开源分发，见 LICENSE 文件）
 - `references/brand-compliance.md` —— 常见品牌库（国产/进口、指定/允许范围）与美标 ANSI/UL 认证清单。**投标响应、品牌合规核对时读取。**
 - `references/margin-model.md` —— 毛利预测模型（收入-成本-费用公式、目标线、风险标注、案例）。**算毛利、出报价单前读取。**
 - `assets/quote-card-template.md` —— 六列卡片空白模板 + 一张已填示例，供复制填写或交付。
-- `tools/bom-extract.py` —— BOM 核价自动化脚本：PDF OCR（dpi250/bands6）→ 结构化 JSON → Excel。**卡 E 命中时使用。**
+- `examples/` —— 脱敏样例（10 条 KYN28 条款 CSV、4 条配电箱 BOM JSON）与快速试跑命令。**首次使用工具或回归验证时读取 `examples/README.md`。**
+- `tools/bom-extract.py` —— BOM 核价自动化脚本：PDF OCR（dpi250/bands6）→ 结构化 JSON → Excel；支持 `--from-json` 跳过 OCR 直接出表。**卡 E 命中时使用。**
 - `tools/sheet-box-pricing.py` —— 竖箱钣金计价脚本：按表面积×板厚×密度算重，碳钢 5.0 / 不锈钢 13.0 元/kg。**卡 A 命中时使用。**
 - `tools/deviation-table.py` —— 6 列偏离表生成脚本：按招标文件条款逐条填入，输出标准化 Excel。**卡 B/D 命中时使用。**
 - `tools/margin-calc.py` —— 毛利核算脚本：输入收入/成本/费用，输出毛利率与风险标注。**卡 F 命中时使用。**

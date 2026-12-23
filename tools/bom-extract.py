@@ -10,9 +10,11 @@ bom-extract.py — BOM 核价自动化脚本
 
 用法：
   python bom-extract.py <input.pdf> [-o <output.xlsx>] [--json <output.json>]
+  python bom-extract.py --from-json <核对后.json> -o <output.xlsx>
 
 示例：
   python bom-extract.py E910Z3清单.pdf -o E910Z3_BOM.xlsx --json E910Z3_bom.json
+  python bom-extract.py --from-json examples/bom_sample.json -o BOM.xlsx
 """
 
 import argparse
@@ -121,11 +123,26 @@ def to_excel(items: list[dict], xlsx_path: str) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BOM 核价：PDF OCR → JSON → Excel")
-    parser.add_argument("pdf", help="输入 PDF 设备清单路径")
+    parser = argparse.ArgumentParser(description="BOM 核价：PDF OCR → JSON → Excel；或 JSON → Excel")
+    parser.add_argument("pdf", nargs="?", help="输入 PDF 设备清单路径（--from-json 模式下省略）")
     parser.add_argument("-o", "--output", default="bom_output.xlsx", help="输出 Excel 路径")
     parser.add_argument("--json", default="bom_output.json", help="输出 JSON 路径")
+    parser.add_argument("--from-json", metavar="JSON_PATH",
+                        help="跳过 OCR，直接以核对后的 JSON 生成 Excel（对应卡 E 的 E4→E5）")
     args = parser.parse_args()
+
+    if args.from_json:
+        json_path = Path(args.from_json)
+        if not json_path.exists():
+            sys.exit(f"[错误] JSON 不存在：{json_path}")
+        items = json.loads(json_path.read_text(encoding="utf-8"))
+        print(f"[1/1] 读取核对后 JSON：{json_path}（{len(items)} 条）")
+        to_excel(items, args.output)
+        print("\n[完成] BOM Excel 已生成。请核对'待确认'项后再定价。")
+        return
+
+    if not args.pdf:
+        sys.exit("[错误] 请提供 PDF 路径，或使用 --from-json <JSON_PATH>")
 
     pdf_path = Path(args.pdf)
     if not pdf_path.exists():

@@ -61,6 +61,17 @@ def validate(df: pd.DataFrame) -> list[str]:
             issues.append(f"第{line_no}行：偏离值非法（{deviation}），须为 无/正偏离/负偏离")
         if deviation == "负偏离" and not row["说明"].strip():
             issues.append(f"第{line_no}行：负偏离未写原因与影响")
+        # 拟响应/待厂家佐证须标"须核实"（卡 D2 实战心得）
+        response = row["投标响应"]
+        if any(kw in response for kw in ["拟响应", "待确认", "待厂家"]):
+            note = row["说明"] + row["备注"]
+            if "须核实" not in note:
+                issues.append(f"第{line_no}行：投标响应含拟定/待确认表述，须在说明或备注标'须核实'")
+        # 负偏离须留客户书面接受痕迹
+        if deviation == "负偏离":
+            note = row["说明"] + row["备注"]
+            if "书面接受" not in note and "客户接受" not in note:
+                issues.append(f"第{line_no}行：负偏离未登记客户书面接受要求，发出前须取得书面确认")
     return issues
 
 

@@ -29,6 +29,10 @@ quotation-sop/
 │   ├── pricing-and-compliance.md     # 计价口径、公式、品牌合规、偏离表要点
 │   ├── brand-compliance.md           # 常见品牌库（国产/进口）+ 美标 ANSI/UL 认证清单
 │   └── margin-model.md               # 毛利预测模型：公式、目标线、风险标注、案例
+├── examples/
+│   ├── README.md                     # 脱敏样例说明与快速试跑命令
+│   ├── clauses_sample.csv            # 10 条 KYN28-12 条款（含负偏离/拟响应场景）
+│   └── bom_sample.json               # 4 条配电箱 BOM（含待确认项）
 └── tools/
     ├── bom-extract.py                # BOM 核价：PDF OCR → JSON → Excel
     ├── sheet-box-pricing.py          # 竖箱钣金计价：碳钢/不锈钢按重套价
@@ -90,7 +94,12 @@ python tools/deviation-table.py -i clauses.csv -o deviation_table.xlsx
 ```bash
 python tools/bom-extract.py E910Z3清单.pdf -o E910Z3_BOM.xlsx --json E910Z3_bom.json
 # OCR 参数固定 dpi250/bands6，不确定项自动标"待确认"
+
+# 跳过 OCR，直接把核对后的 JSON 转 Excel：
+python tools/bom-extract.py --from-json examples/bom_sample.json -o bom.xlsx
 ```
+
+更多可运行样例见 [`examples/README.md`](./examples/README.md)。
 
 ## 核心计价口径（硬口径，不可含糊）
 
